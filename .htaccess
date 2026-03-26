@@ -1,4 +1,12 @@
-RewriteEngine on
-# Redirige toutes les requêtes vers le dossier dist/
-RewriteCond %{REQUEST_URI} !^/dist/
-RewriteRule ^(.*)$ dist/$1 [L]
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Si on demande la racine, on va dans dist
+  RewriteRule ^$ dist/index.html [L]
+  
+  # Si le fichier/dossier n'existe pas à la racine, on cherche dans dist/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ dist/$1 [L]
+</IfModule>
